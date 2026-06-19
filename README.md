@@ -11,7 +11,7 @@ If this sounds like someone you know, definitely send them our way.
 
 ## Quickstart
 
-Give your agent Superpowers: [Claude Code](#claude-code), [Antigravity](#antigravity), [Codex App](#codex-app), [Codex CLI](#codex-cli), [Cursor](#cursor), [Factory Droid](#factory-droid), [Gemini CLI](#gemini-cli), [GitHub Copilot CLI](#github-copilot-cli), [Kimi Code](#kimi-code), [OpenCode](#opencode), [Pi](#pi).
+Give your agent Superpowers: [Claude Code](#claude-code), [Antigravity](#antigravity), [Codex App](#codex-app), [Codex CLI](#codex-cli), [Cursor](#cursor), [Factory Droid](#factory-droid), [Gemini CLI](#gemini-cli), [GitHub Copilot CLI](#github-copilot-cli), [Kimi Code](#kimi-code), [OpenCode](#opencode), [OMP (Oh My Pi)](#omp-oh-my-pi), [Pi](#pi).
 
 ## How it works
 
@@ -182,6 +182,22 @@ already use it in another harness.
   ```
 
 - Detailed docs: [docs/README.opencode.md](docs/README.opencode.md)
+
+### OMP (Oh My Pi)
+
+Install Superpowers as an OMP package from this repository:
+
+```bash
+omp install github:obra/superpowers
+```
+
+For local development, run OMP with this checkout loaded as a temporary package:
+
+```bash
+omp -e /path/to/superpowers
+```
+
+The OMP package loads the bundled Superpowers skills from the package-root `skills/` directory and runs `.omp/extensions/superpowers.ts`, which injects the `using-superpowers` bootstrap into every outgoing provider context unless it is already present. OMP has native `read`, `search`, `find`, `task`, and `todo` tools, so no compatibility `Skill`, subagent, or task-list companion package is required. The separate `pi` manifest remains for Pi.
 
 ### Pi
 

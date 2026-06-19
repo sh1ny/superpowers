@@ -490,9 +490,11 @@ Where the mapping lives depends on shape:
   section links the per-harness references files. (Shape A harnesses have no
   instructions file; the mapping is *not* inlined into the hook output.)
 - **Shape B:** the mapping is typically inlined into the bootstrap string you
-  inject (see the `toolMapping` constant in `superpowers.js`). pi keeps it in
-  *both* places — `piToolMapping()` inline **and** `references/pi-tools.md`. If
-  you maintain it in two places, update both, or the port is half-done.
+  inject (see the `toolMapping` constant in `superpowers.js`). OMP and Pi keep
+  it in *both* places — OMP uses `ompToolMapping()` plus
+  `references/omp-tools.md`; Pi uses `piToolMapping()` plus
+  `references/pi-tools.md`. If you maintain it in two places, update both, or the
+  port is half-done.
 - **Shape C:** put it in `references/<harness>-tools.md` and pull it into the
   always-loaded instructions file (e.g. `GEMINI.md` `@`-includes
   `gemini-tools.md`).
@@ -790,7 +792,8 @@ Use this as the live index; when in doubt, read the files, not this table.
 | Gemini CLI | `gemini-extension.json` + `GEMINI.md` | instructions file `@`-includes bootstrap + mapping | `references/gemini-tools.md` | — | `gemini extensions install` |
 | Kimi Code | `.kimi-plugin/plugin.json` | manifest `sessionStart.skill` loads `using-superpowers` | inline `skillInstructions` in manifest | `tests/kimi/` | marketplace or `/plugins install` GitHub URL |
 | OpenCode | `.opencode/plugins/superpowers.js` (declared via root `package.json` `main`) | in-process: `config` hook registers skills dir; `experimental.chat.messages.transform` injects user message | inline in `superpowers.js` | `tests/opencode/` | `opencode.json` plugin git URL |
-| pi | `.pi/extensions/superpowers.ts` | in-process: `resources_discover` registers skills; `context` event injects user message; lifecycle-flag + compaction-aware | `piToolMapping()` inline **and** `references/pi-tools.md` | `tests/pi/` | repo-root `package.json` fields |
+| OMP | `.omp/extensions/superpowers.ts` | in-process: `context` injection on every provider request; skills discovered from package-root `skills/` via OMP extension-package discovery | `ompToolMapping()` inline **and** `references/omp-tools.md` | `tests/omp/` | `omp install github:obra/superpowers` or `omp -e /path/to/superpowers` |
+| Pi | `.pi/extensions/superpowers.ts` | in-process: pi manifest path; `resources_discover` registers skills; `context` event injects user message; lifecycle-flag + compaction-aware | `piToolMapping()` inline **and** `references/pi-tools.md` | `tests/pi/` | repo-root `package.json` `pi` fields |
 
 ## Appendix B — Gotchas that have bitten porters
 
